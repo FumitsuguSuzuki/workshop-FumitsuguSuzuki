@@ -14,7 +14,7 @@ function isValidTimer(timer) {
     return false;
   }
   const { mode, status, durationMs, remainingMs, endsAt, sessionId } = timer;
-  if (!Object.hasOwn(DURATIONS_MS, mode) || !STATUSES.has(status)) {
+  if (typeof mode !== 'string' || !Object.hasOwn(DURATIONS_MS, mode) || !STATUSES.has(status)) {
     return false;
   }
   if (!isFiniteNumber(durationMs) || durationMs <= 0) {
