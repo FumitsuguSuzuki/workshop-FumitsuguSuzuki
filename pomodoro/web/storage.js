@@ -23,7 +23,9 @@ function isValidTimer(timer) {
   if (!isFiniteNumber(remainingMs) || remainingMs < 0 || remainingMs > durationMs) {
     return false;
   }
-  if (status === 'running' ? !isFiniteNumber(endsAt) : endsAt !== null) {
+  if (status === 'running'
+    ? !isFiniteNumber(endsAt) || Number.isNaN(new Date(endsAt).getTime())
+    : endsAt !== null) {
     return false;
   }
   return status === 'idle' ? sessionId === null : isNonEmptyString(sessionId);
